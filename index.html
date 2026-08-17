@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Product Growth × Design — PayFit</title>
+<style>
+  :root{
+    --bg:#fbfbfe;
+    --ink:#17141f;
+    --muted:#6f6a7b;
+    --line:#ded9ea;
+    --lav:#d9ccff;
+    --lav-2:#efe9ff;
+    --lav-3:#8f7ae8;
+    --white:#ffffff;
+    --green:#dff3e7;
+    --shadow:0 12px 40px rgba(35,27,70,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  .shell{max-width:1180px;margin:0 auto;padding:0 28px}
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(14px);
+    background:rgba(251,251,254,.86);
+    border-bottom:1px solid rgba(222,217,234,.8);
+  }
+  .topbar .shell{
+    min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:22px
+  }
+  .brand{font-size:15px;font-weight:700;letter-spacing:.02em}
+  nav{display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end}
+  nav a{font-size:13px;color:var(--muted);text-decoration:none}
+  nav a:hover{color:var(--ink)}
+  .hero{
+    padding:90px 0 72px;
+    background:
+      radial-gradient(circle at 88% 22%, rgba(217,204,255,.85) 0 12%, transparent 13%),
+      radial-gradient(circle at 73% 70%, rgba(239,233,255,.9) 0 18%, transparent 19%),
+      linear-gradient(180deg,#fff 0%,#faf8ff 100%);
+    border-bottom:1px solid var(--line)
+  }
+  .eyebrow{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--lav-3);font-weight:700}
+  h1{
+    font-size:clamp(48px,7vw,92px);
+    line-height:.95;margin:18px 0 26px;
+    letter-spacing:-.055em;max-width:940px
+  }
+  .hero p{font-size:21px;line-height:1.5;max-width:780px;color:#413a4c}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+  .chip{padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13px}
+  section{padding:82px 0;border-bottom:1px solid var(--line)}
+  .section-head{display:grid;grid-template-columns:1fr 1.5fr;gap:38px;align-items:start;margin-bottom:36px}
+  .section-kicker{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--lav-3);font-weight:700}
+  h2{font-size:44px;line-height:1.02;letter-spacing:-.04em;margin:8px 0 0}
+  .lead{font-size:19px;line-height:1.55;color:#494254;margin:0}
+  .quote{
+    font-size:28px;line-height:1.25;letter-spacing:-.025em;
+    background:var(--lav-2);border:1px solid #d3c8ff;padding:30px;border-radius:24px
+  }
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{
+    background:var(--white);border:1px solid var(--line);border-radius:20px;
+    padding:24px;box-shadow:var(--shadow);min-height:220px
+  }
+  .card .num{font-size:12px;color:var(--lav-3);font-weight:800;letter-spacing:.1em}
+  .card h3{font-size:24px;margin:30px 0 10px;letter-spacing:-.025em}
+  .card p{color:var(--muted);line-height:1.5;margin:0}
+  .bet{
+    display:grid;grid-template-columns:110px 1fr;gap:26px;
+    padding:28px 0;border-top:1px solid var(--line)
+  }
+  .bet:first-child{border-top:0}
+  .bet-index{
+    width:66px;height:66px;border-radius:50%;display:grid;place-items:center;
+    background:var(--lav);border:1px solid #8b7ab8;font-size:22px
+  }
+  .bet h3{font-size:31px;margin:0 0 8px;letter-spacing:-.035em}
+  .bet .q{font-weight:700;margin-bottom:12px}
+  .bet p{margin:0;color:var(--muted);line-height:1.55}
+  .flow{
+    display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:34px
+  }
+  .flow div{
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 12px;text-align:center;
+    font-size:14px;font-weight:700
+  }
+  .flow div:not(:last-child)::after{
+    content:"→";float:right;color:#a7a0b3;margin-right:-19px
+  }
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .metric{
+    padding:22px;border:1px solid var(--line);border-radius:18px;background:#fff
+  }
+  .metric b{display:block;font-size:14px;margin-bottom:9px}
+  .metric span{color:var(--muted);font-size:14px;line-height:1.5}
+  .principles{
+    display:grid;grid-template-columns:1fr 1fr;gap:18px
+  }
+  .principle{padding:24px;border-radius:20px;background:#fff;border:1px solid var(--line)}
+  .principle strong{font-size:18px}
+  .principle p{color:var(--muted);line-height:1.5}
+  .roles{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px
+  }
+  .role{padding:18px 20px;background:#fff;border:1px solid var(--line);border-radius:16px}
+  .role b{display:block;margin-bottom:5px}
+  .role span{color:var(--muted);font-size:14px}
+  .cta{
+    background:#17141f;color:#fff;padding:64px 0
+  }
+  .cta .shell{display:grid;grid-template-columns:1.35fr 1fr;gap:50px;align-items:center}
+  .cta h2{font-size:48px;margin:0}
+  .cta p{color:#cfc9db;line-height:1.6;font-size:18px}
+  .button{
+    display:inline-block;background:var(--lav);color:#17141f;text-decoration:none;
+    padding:14px 18px;border-radius:12px;font-weight:800;margin-top:12px
+  }
+  .sources{padding:56px 0 84px}
+  .sources ul{padding-left:18px;color:var(--muted);line-height:1.65}
+  .sources a{color:inherit}
+  .footer{font-size:12px;color:#8b8495;margin-top:24px}
+  @media(max-width:900px){
+    .section-head,.cta .shell{grid-template-columns:1fr}
+    .grid,.metrics{grid-template-columns:1fr 1fr}
+    .flow{grid-template-columns:1fr 1fr 1fr}
+    .flow div::after{display:none}
+  }
+  @media(max-width:620px){
+    nav{display:none}
+    .shell{padding:0 18px}
+    .hero{padding:64px 0 54px}
+    h1{font-size:52px}
+    h2{font-size:36px}
+    .grid,.metrics,.principles,.roles{grid-template-columns:1fr}
+    .bet{grid-template-columns:1fr}
+    .flow{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="shell">
+    <div class="brand">Product Growth × Design — PayFit</div>
+    <nav>
+      <a href="#why">Pourquoi maintenant</a>
+      <a href="#role">Rôle du design</a>
+      <a href="#bets">3 bets S2</a>
+      <a href="#operating">Operating model</a>
+      <a href="#metrics">Mesure</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="shell">
+      <div class="eyebrow">Proposal · Next semester</div>
+      <h1>Designing for Product Growth</h1>
+      <p>Faire du Product Design un moteur plus proactif de croissance produit chez PayFit — en partant de la valeur utilisateur, de la donnée et de l’apprentissage, plutôt que d’une logique de “growth hacking”.</p>
+      <div class="chips">
+        <span class="chip">Activation</span>
+        <span class="chip">Time-to-Value</span>
+        <span class="chip">Continuous adoption</span>
+        <span class="chip">Experimentation</span>
+        <span class="chip">Retention & expansion</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">01 — Why now</div>
+          <h2>Sortir du modèle “designing solutions”.</h2>
+        </div>
+        <p class="lead">Le Growth Design moderne n’est pas une pratique de CTA, de nudges ou d’A/B tests isolés. C’est la capacité à identifier les mécanismes qui font que les clients atteignent la valeur plus vite, la répètent et en découvrent davantage.</p>
+      </div>
+      <div class="quote">“Le designer ne devrait pas seulement contribuer à une initiative définie ailleurs. Il doit aussi être capable d’arriver avec une opportunité Growth argumentée, observable et mesurable.”</div>
+    </div>
+  </section>
+
+  <section id="role">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">02 — The role</div>
+          <h2>6 capacités à développer chez les designers.</h2>
+        </div>
+        <p class="lead">L’enjeu n’est pas nécessairement de créer un nouveau métier “Growth Designer”, mais de faire du Growth une capability du Product Design.</p>
+      </div>
+
+      <div class="grid">
+        <div class="card"><div class="num">01</div><h3>Product Craft</h3><p>Créer une expérience de grande qualité sans sacrifier la clarté, la confiance ni la cohérence.</p></div>
+        <div class="card"><div class="num">02</div><h3>Data Fluency</h3><p>Lire les comportements, détecter les drop-offs et identifier les signaux qui méritent une investigation.</p></div>
+        <div class="card"><div class="num">03</div><h3>User Understanding</h3><p>Comprendre le “why” derrière le “what” en combinant quanti, quali et psychologie cognitive.</p></div>
+        <div class="card"><div class="num">04</div><h3>Impact Prioritization</h3><p>Choisir les problèmes qui valent réellement la peine d’être résolus pour l’utilisateur et le business.</p></div>
+        <div class="card"><div class="num">05</div><h3>Learning Velocity</h3><p>Réduire rapidement l’incertitude avec le bon niveau de prototype, test ou expérimentation.</p></div>
+        <div class="card"><div class="num">06</div><h3>Outcome Ownership</h3><p>Ne pas s’arrêter au shipping : suivre l’effet réel, interpréter les résultats et nourrir l’hypothèse suivante.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bets">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">03 — Strategy S2</div>
+          <h2>3 bets plutôt qu’une collection d’initiatives.</h2>
+        </div>
+        <p class="lead">Le semestre peut être structuré autour d’un petit nombre de paris qui construisent à la fois impact produit et maturité Design.</p>
+      </div>
+
+      <div class="bet">
+        <div class="bet-index">1</div>
+        <div>
+          <h3>Understand & accelerate Value</h3>
+          <div class="q">What makes PayFit click?</div>
+          <p>Cartographier 2–3 journeys prioritaires, identifier les moments de valeur, croiser analytics et recherche, puis isoler 3–5 opportunités d’activation / adoption sur lesquelles le Design peut être moteur.</p>
+        </div>
+      </div>
+
+      <div class="bet">
+        <div class="bet-index">2</div>
+        <div>
+          <h3>Build a design-led experimentation engine</h3>
+          <div class="q">How can Design learn faster?</div>
+          <p>Créer un Growth Opportunity Backlog, expliciter les hypothèses, choisir le moyen de test le plus rapide et introduire un post-test debrief systématique qui transforme chaque expérience en connaissance réutilisable.</p>
+        </div>
+      </div>
+
+      <div class="bet">
+        <div class="bet-index">3</div>
+        <div>
+          <h3>Design for repeated & expanded value</h3>
+          <div class="q">How do customers continuously discover more value?</div>
+          <p>Dépasser l’onboarding initial : continuous onboarding, contextual discovery, activation de nouvelles capabilities et exploration de boucles de valeur entre Admin, Manager et Employee.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="operating">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">04 — Operating model</div>
+          <h2>Un système d’apprentissage, pas une usine à tests.</h2>
+        </div>
+        <p class="lead">Le rôle du Design est d’accélérer le passage d’un signal à un apprentissage fiable, puis de capitaliser sur cet apprentissage.</p>
+      </div>
+
+      <div class="flow">
+        <div>Observe</div>
+        <div>Frame</div>
+        <div>Hypothesize</div>
+        <div>Prototype</div>
+        <div>Experiment</div>
+        <div>Learn</div>
+      </div>
+
+      <div class="principles" style="margin-top:34px">
+        <div class="principle">
+          <strong>Evidence before ideas</strong>
+          <p>Une opportunité est nourrie par analytics, research, support, sales ou usage — pas uniquement par une intuition de solution.</p>
+        </div>
+        <div class="principle">
+          <strong>Post-test debrief</strong>
+          <p>Après chaque test : qu’avons-nous appris sur les utilisateurs ? Qu’est-ce qui nous surprend ? Quelle est l’hypothèse suivante ?</p>
+        </div>
+        <div class="principle">
+          <strong>Contextual value triggers</strong>
+          <p>Faire découvrir une capability quand l’intention est présente, plutôt que pousser des upsells génériques.</p>
+        </div>
+        <div class="principle">
+          <strong>Guardrails</strong>
+          <p>Chaque expérience cherche un outcome, protège une métrique de confiance / expérience et explicite un learning goal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="metrics">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">05 — Measurement</div>
+          <h2>Mesurer l’impact et la maturité.</h2>
+        </div>
+        <p class="lead">Le nombre d’expériences n’est pas une bonne North Star. Le semestre doit montrer que l’équipe apprend mieux et transforme ces apprentissages en valeur.</p>
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><b>Customer</b><span>Time-to-Value, activation, repeated value, adoption.</span></div>
+        <div class="metric"><b>Business</b><span>Retention, expansion, conversion sur les journeys ciblés.</span></div>
+        <div class="metric"><b>Learning</b><span>Time-to-learning, hypothèses validées / invalidées, reuse des insights.</span></div>
+        <div class="metric"><b>Design maturity</b><span>% d’opportunités initiées par Design, usage réel de Data & Research.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">06 — Team model</div>
+          <h2>Une capability partagée, avec quelques catalysts.</h2>
+        </div>
+        <p class="lead">Plutôt qu’une équipe Growth Design isolée, l’objectif est de créer une pratique commune — soutenue par des designers référents qui outillent, documentent et diffusent les méthodes.</p>
+      </div>
+
+      <div class="roles">
+        <div class="role"><b>Designers</b><span>Portent des opportunités, formulent des hypothèses, investiguent et suivent les outcomes.</span></div>
+        <div class="role"><b>Growth catalysts</b><span>Animent les patterns, reviews, debriefs et partagent les méthodes entre squads.</span></div>
+        <div class="role"><b>PM + Data + Research</b><span>Co-construisent les value maps, priorisent les opportunités et sécurisent la qualité des apprentissages.</span></div>
+        <div class="role"><b>Design leadership</b><span>Crée le cadre, les attentes et les incentives permettant aux designers d’être réellement proactifs.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="shell">
+      <div>
+        <div class="section-kicker" style="color:#c9baff">The ask</div>
+        <h2>Passer de “Designing solutions” à “Designing for Product Growth”.</h2>
+      </div>
+      <div>
+        <p>Pour S2 : sélectionner 2–3 journeys, lancer une première PayFit Value Map, installer un Growth Opportunity Backlog et un rituel de post-test debrief. L’objectif n’est pas de multiplier les tests — c’est de rendre le Design plus autonome dans la détection et la résolution des opportunités de croissance.</p>
+        <a class="button" href="#sources">Voir les références</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sources" class="sources">
+    <div class="shell">
+      <div class="section-kicker">Selected references</div>
+      <h2 style="font-size:38px">Sources d’inspiration</h2>
+      <ul>
+        <li><a href="https://www.growthmates.news/p/the-anatomy-of-upgrade-and-trial" target="_blank">Growthmates — The anatomy of upgrade and trial</a></li>
+        <li><a href="https://www.growthmates.news/p/3-boards-and-new-ways-to-spark-your" target="_blank">Growthmates — Boards to spark product growth</a></li>
+        <li><a href="https://www.growthmates.news/p/how-rowscom-increased-activation" target="_blank">Growthmates — How Rows increased activation</a></li>
+        <li><a href="https://adobe.design/ideas/the-post-test-debrief-a-new-superpower-for-growth-designers" target="_blank">Adobe Design — The post-test debrief</a></li>
+        <li><a href="https://www.growthmates.news/p/plg-2025-rewind-biggest-trends-and" target="_blank">Growthmates — PLG 2025 rewind</a></li>
+        <li><a href="https://pitch.com/v/growth-product-design-z3m9fc/658d7be4-4037-42fa-ae62-e65e07fbceee" target="_blank">Growth Product Design — Pitch deck</a></li>
+        <li><a href="https://www.growthmates.news/p/15-bitter-truths-about-growth-how" target="_blank">Growthmates — 15 bitter truths about growth</a></li>
+      </ul>
+      <div class="footer">Working draft — intended for discussion with Design & Product leadership.</div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
